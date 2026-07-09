@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - CleanVision</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🧹 CleanVision</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/leaderboard" class="active">Leaderboard</a></li>
+                <li><a href="/rewards">My Rewards</a></li>
+                <li><a href="/admin">Officials</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="leaderboard-section">
+            <h2>🏆 Top Contributors</h2>
+            <p class="subtitle">See who's making the biggest impact in keeping our spaces clean!</p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Total Users:</span>
+                    <span class="stat-value" id="totalUsers">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Reports:</span>
+                    <span class="stat-value" id="totalReports">-</span>
+                </div>
+            </div>
+
+            <div id="leaderboardContainer" class="leaderboard-container">
+                <div class="loading" id="loading">Loading leaderboard...</div>
+                <table class="leaderboard-table" id="leaderboardTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Username</th>
+                            <th>Total Points</th>
+                            <th>Contributions</th>
+                            <th>Last Active</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 CleanVision - AI-Powered Clean Detection System</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+</body>
+</html>

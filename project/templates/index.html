@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanVision - AI-Powered Clean Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Leaflet CSS for interactive map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🧹 CleanVision</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/leaderboard">Leaderboard</a></li>
+                <li><a href="/rewards">My Rewards</a></li>
+                <li><a href="/admin">Officials</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="upload-section">
+            <h2>Upload Image for Clean/Unclean Detection</h2>
+            <p class="subtitle">Help us identify unclean areas and earn reward points!</p>
+            
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location (Optional):</label>
+                    <!-- Hidden text input actually submitted to backend -->
+                    <input type="text" id="location" name="location" placeholder="Latitude,Longitude or address" style="display: none;">
+
+                    <div class="map-location-wrapper">
+                        <div class="map-controls">
+                            <button type="button" id="useMyLocationBtn" class="btn btn-secondary">Use My Location</button>
+                            <span class="map-instruction">Or click on the map to pinpoint the location</span>
+                        </div>
+                        <div id="map" class="map-container"></div>
+                        <div id="selectedLocationDisplay" class="selected-location-display">
+                            No location selected yet.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">Select Image:</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                        <label for="image" class="file-label">Choose File</label>
+                        <span id="fileName" class="file-name">No file chosen</span>
+                    </div>
+                </div>
+                
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="imagePreview" src="" alt="Preview">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span id="submitText">Analyze Image</span>
+                    <span id="submitLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+
+        <div id="resultSection" class="result-section" style="display: none;">
+            <h3>Prediction Result</h3>
+            <div class="result-card">
+                <div class="result-status" id="resultStatus"></div>
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="label">Confidence:</span>
+                        <span class="value" id="confidence"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Clean Probability:</span>
+                        <span class="value" id="cleanProb"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Unclean Probability:</span>
+                        <span class="value" id="uncleanProb"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Timestamp:</span>
+                        <span class="value" id="timestamp"></span>
+                    </div>
+                    <div class="detail-item" id="locationItem" style="display: none;">
+                        <span class="label">Location:</span>
+                        <span class="value" id="locationValue"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="rewards-card">
+                <h4>🎁 Rewards Earned</h4>
+                <div class="rewards-info">
+                    <div class="reward-item">
+                        <span class="reward-label">Points Awarded:</span>
+                        <span class="reward-value" id="pointsAwarded">+0</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-label">Total Points:</span>
+                        <span class="reward-value" id="totalPoints">0</span>
+                    </div>
+                    <div class="reward-item">
+                        <span class="reward-label">Contributions:</span>
+                        <span class="reward-value" id="contributions">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorSection" class="error-section" style="display: none;">
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 CleanVision - AI-Powered Clean Detection System</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS for interactive map -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
